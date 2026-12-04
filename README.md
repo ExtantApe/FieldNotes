@@ -21,6 +21,14 @@ FieldNotes for Paper: testers type `/bug` to leave a private note with where the
 
 Everything is plain text in `plugins/FieldNotes/`, one line per entry, fields separated by ` | `, times in UTC. The files hold player names and positions, so keep the folder private.
 
+## Install
+
+Download `FieldNotes-0.1.1.jar` from [Releases](https://github.com/ExtantApe/FieldNotes/releases), put it in your server's `plugins/` folder and restart. It needs Paper 26.1 or newer and Java 25.
+
+## Commands
+
+`/bug <what happened>` (also `/fieldnote`) saves a note. Players need `fieldnotes.note`, which everyone has by default. There are no other commands.
+
 ## Settings
 
 | Setting | Default | What it does |
