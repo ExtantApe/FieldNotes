@@ -59,4 +59,4 @@ Download `FieldNotes-0.1.1.jar` from [Releases](https://github.com/ExtantApe/Fie
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+GPL 3.0 only (GPL-3.0-only). Copyright (C) 2026 EXTANT APE. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Releases before this change were MIT and stay MIT.
