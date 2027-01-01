@@ -50,4 +50,10 @@ class FieldNotesTest {
         assertEquals(List.of("z"), java.nio.file.Files.readAllLines(rec));
         assertFalse(java.nio.file.Files.exists(rec.resolveSibling("Tester.log.tmp")));
     }
+
+    @Test
+    void bugRepliesSayWhoReadsANoteAndThatAFailedOneWasNotSaved() {
+        org.junit.jupiter.api.Assertions.assertTrue(FieldNotesPlugin.NOTE_SAVED.contains("Only the test team can read it"));
+        org.junit.jupiter.api.Assertions.assertTrue(FieldNotesPlugin.NOTE_FAILED.startsWith("Note not saved."));
+    }
 }
