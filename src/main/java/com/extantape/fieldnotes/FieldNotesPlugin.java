@@ -91,10 +91,10 @@ public final class FieldNotesPlugin extends JavaPlugin implements Listener {
                 Files.append(dir.resolve("notes.log"), List.of(noteLine(p, text, System.currentTimeMillis())));
                 record(p, "left a note");
                 save(p.getUniqueId(), null);
-                p.sendMessage(Component.text("Noted, thank you. Only the people running the test can read it.", NamedTextColor.GREEN));
+                p.sendMessage(Component.text("Noted! Only the test team can read it.", NamedTextColor.GREEN));
             } catch (IOException e) {
                 getLogger().log(Level.WARNING, "Couldn't save a note", e);
-                p.sendMessage(Component.text("Your note couldn't be saved. Please tell someone running the test.", NamedTextColor.RED));
+                p.sendMessage(Component.text("Note not saved. Tell the test team.", NamedTextColor.RED));
             }
         }
 
