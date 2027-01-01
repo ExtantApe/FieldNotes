@@ -37,6 +37,9 @@ import java.util.logging.Level;
  * possible is lost if the game or the server stops suddenly. See the README for what can't be caught.
  */
 public final class FieldNotesPlugin extends JavaPlugin implements Listener {
+    static final String NOTE_SAVED = "Noted! Only the test team can read it.";
+    static final String NOTE_FAILED = "Note not saved. Tell the test team.";
+
     private final Map<UUID, Recent> recent = new ConcurrentHashMap<>();
     private final Map<UUID, String> names = new ConcurrentHashMap<>();
     private final Map<UUID, String> kickReasons = new ConcurrentHashMap<>();
@@ -91,10 +94,10 @@ public final class FieldNotesPlugin extends JavaPlugin implements Listener {
                 Files.append(dir.resolve("notes.log"), List.of(noteLine(p, text, System.currentTimeMillis())));
                 record(p, "left a note");
                 save(p.getUniqueId(), null);
-                p.sendMessage(Component.text("Noted! Only the test team can read it.", NamedTextColor.GREEN));
+                p.sendMessage(Component.text(NOTE_SAVED, NamedTextColor.GREEN));
             } catch (IOException e) {
                 getLogger().log(Level.WARNING, "Couldn't save a note", e);
-                p.sendMessage(Component.text("Note not saved. Tell the test team.", NamedTextColor.RED));
+                p.sendMessage(Component.text(NOTE_FAILED, NamedTextColor.RED));
             }
         }
 
